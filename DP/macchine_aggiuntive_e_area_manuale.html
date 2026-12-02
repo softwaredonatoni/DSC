@@ -230,9 +230,6 @@
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next prefetch" href="varie.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                                <i class="fa fa-angle-right"></i>
-                            </a>
 
                         <div style="clear: both"></div>
                     </nav>
@@ -244,10 +241,6 @@
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
                 <a rel="prev" href="notifiche.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
-                    </a>
-
-                    <a rel="next prefetch" href="varie.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                        <i class="fa fa-angle-right"></i>
                     </a>
             </nav>
 
@@ -286,15 +279,6 @@
 
 <script src="SimpleKeyboard/index.js"></script>
 <script src="SimpleKeyboard/qwerty-keyboard.js"></script>
-
-<script>
-document.addEventListener("input", function (e) {
-    const t = e.target;
-    if (t && t.id === "searchbar" && e.isTrusted !== true) {
-        t.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true }));
-    }
-});
-</script>
 
 <script id="virtual-keyboard-searchbar-fix">
 document.addEventListener("input", function (e) {
