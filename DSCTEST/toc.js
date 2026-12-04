@@ -8,7 +8,7 @@ class MDBookSidebarScrollbox extends HTMLElement {
         super();
     }
     connectedCallback() {
-        this.innerHTML = '<ol class="chapter"><li class="chapter-item "><a href="dsctest.html"><strong aria-hidden="true">1.</strong> DSCTEST</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="test.html"><strong aria-hidden="true">1.1.</strong> Test</a></li><li class="chapter-item "><a href="test_2.html"><strong aria-hidden="true">1.2.</strong> Test 2</a></li><li class="chapter-item "><a href="test_tip.html"><strong aria-hidden="true">1.3.</strong> TEST TIP</a></li></ol></li></ol>';
+        this.innerHTML = '<ol class="chapter"><li class="chapter-item "><a href="dsctest.html"><strong aria-hidden="true">1.</strong> DSCTEST</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="test.html"><strong aria-hidden="true">1.1.</strong> Test</a></li><li class="chapter-item "><a href="test_2.html"><strong aria-hidden="true">1.2.</strong> Test 2</a></li><li class="chapter-item "><a href="test_tip.html"><strong aria-hidden="true">1.3.</strong> TEST TIP</a></li><li class="chapter-item "><a href="test_link.html"><strong aria-hidden="true">1.4.</strong> Test link</a></li></ol></li></ol>';
         // Set the current, active page, and reveal it if it's hidden
         let current_page = document.location.href.toString().split("#")[0];
         if (current_page.endsWith("/")) {

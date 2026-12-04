@@ -40,7 +40,7 @@
     <script>
       const path_to_root = "";
       const default_light_theme = "light";
-      const default_dark_theme = "navy";
+      const default_dark_theme = "light";
     </script>
     <!-- Start loading toc.js asap -->
     <script src="toc.js"></script>
@@ -89,7 +89,7 @@
 </script>    <link rel="stylesheet" href="SimpleKeyboard/index.css" />
     <link rel="stylesheet" href="SimpleKeyboard/qwerty-keyboard.css" />
 </head>
-<body>
+<body class="maintenance-page technical-document" data-technical-styler-flow="html">
     <header class="header-main">
         <div class="header-flex">
             <div class="donatoni-flex">
@@ -155,17 +155,8 @@
 
         <!-- Set the theme before any content is loaded, prevents flash -->
         <script>
-            const default_theme = window.matchMedia("(prefers-color-scheme: dark)")
-                .matches
-                ? default_dark_theme
-                : default_light_theme;
-            let theme;
-            try {
-                theme = localStorage.getItem("mdbook-theme");
-            } catch (e) { }
-            if (theme === null || theme === undefined) {
-                theme = default_theme;
-            }
+            const default_theme = "light";
+            let theme = default_theme;
             const html = document.documentElement;
             html.classList.remove("light");
             html.classList.add(theme);
@@ -225,8 +216,8 @@
 
                         <img src="images/donatoni_111.jpg">
 
-                        <main style="margin-left: 20px;">
-                            <div style="display:flex; align-items:center; gap:10px;"><h1 id="test-tip" style="margin:0;"><a class="header" href="#test-tip">TEST TIP</a></h1><button id="copy-link-btn" title="Copia link" aria-label="Copia link" style="cursor:pointer; background:none; border:none; font-size:1.4em; padding:6px; color:#084987;"><i class="fa-solid fa-copy"></i></button></div><!--Page="TEST TIP"--><p local-id="b23cbd31-4ce9-4a59-bfb1-07e636c6ae29"></p>
+                        <main style="margin-left: 20px;" class="maintenance-sheet">
+                            <div class="maintenance-eyebrow"><span>Machine technical documentation</span><span class="maintenance-status"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Operational document</span></div><div style="display:flex; align-items:center; gap:10px;" class="maintenance-heading"><h1 id="test-tip" style="margin:0;" class="maintenance-main-title"><a class="header" href="#test-tip"><span class="maintenance-code">DOC</span><span class="maintenance-name">TEST TIP</span></a></h1><button id="copy-link-btn" title="Copy link to document" aria-label="Copy link to document DOC" style="cursor:pointer; background:none; border:none; font-size:1.4em; padding:6px; color:#084987;"><i class="fa-solid fa-copy"></i></button></div><!--Page="TEST TIP"--><p local-id="b23cbd31-4ce9-4a59-bfb1-07e636c6ae29"></p>
 <div id="admonition-info" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-title">
 <div class="admonition-title">
 <div id="admonition-info-title">
@@ -342,7 +333,7 @@ s</p>
 asdsadsa</p>
 </div>
 </div>
-<p local-id="bbf4aef6-4c69-4456-bce1-83646b2aae46"></p><p local-id="169808b8-05d5-4a25-9c95-4ce3cdab5e39">provo</p><div class="TextAlignCenter"><img src="attachments/test_tip/laser_riferimento_centro.png" alt="laser_riferimento_centro.png" width="83" onclick="showModal(this.src)"></div><p local-id="de616655-1061-4de0-b67b-0834f873ea55"></p>
+<p local-id="bbf4aef6-4c69-4456-bce1-83646b2aae46"></p><p local-id="169808b8-05d5-4a25-9c95-4ce3cdab5e39">provo</p><div class="TextAlignCenter"><img src="attachments/test_tip/laser_riferimento_centro.png" alt="laser_riferimento_centro.png" width="83" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="de616655-1061-4de0-b67b-0834f873ea55"></p>
 <div id="admonition-ciao" class="admonition admonish-success" role="note" aria-labelledby="admonition-ciao-title">
 <div class="admonition-title">
 <div id="admonition-ciao-title">
@@ -370,6 +361,9 @@ sdsadsadsadsadasd</p>
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
+                            <a rel="next prefetch" href="test_link.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
 
                         <div style="clear: both"></div>
                     </nav>
@@ -381,6 +375,10 @@ sdsadsadsadsadasd</p>
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
                 <a rel="prev" href="test_2.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="test_link.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
                     </a>
             </nav>
 

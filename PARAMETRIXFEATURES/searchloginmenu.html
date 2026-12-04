@@ -135,8 +135,6 @@
         }
     </style>
 
-    <link rel="stylesheet" href="SimpleKeyboard/index.css" />
-    <link rel="stylesheet" href="SimpleKeyboard/qwerty-keyboard.css" />
 </head>
 <body>
     <header class="header-main">
@@ -178,15 +176,6 @@
                         aria-keyshortcuts="S"
                         aria-controls="searchbar">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-                <button
-                    class="btn btn-sm"
-                    id="keyboard-toggle"
-                    type="button"
-                    title="Virtual Keyboard"
-                    aria-label="Activate/Deactivate Virtual Keyboard"
-                    aria-pressed="false">
-                    <i class="fa-solid fa-keyboard"></i>
                 </button>
 
                 <button class="btn btn-sm me-2"
@@ -376,20 +365,20 @@
 <p id="mapping">mnc_cts=manage_cuts_-_cut_simulation.html</p>
 <p id="mapping">prx_vrs_04_14=manage_cuts_-_cuts_before_move.html</p>
 <p id="mapping">mnc_cbm=manage_cuts_-_cuts_before_move.html</p>
+<p id="mapping">prx_vrs_04_13=dxf_layout_-_export.html</p>
+<p id="mapping">dlt_xpr=dxf_layout_-_export.html</p>
 <p id="mapping">prx_vrs_04_13=dxf_layout_-_import.html</p>
 <p id="mapping">dlt_mpr=dxf_layout_-_import.html</p>
 <p id="mapping">prx_vrs_04_13=dxf_layout_-_import_-_slabmatching.html</p>
 <p id="mapping">dlt_mpr_slm=dxf_layout_-_import_-_slabmatching.html</p>
 <p id="mapping">dlt_mpr_hdn=dxf_layout_-_import_-_headings.html</p>
 <p id="mapping">prx_vrs_04_14=dxf_layout_-_import_-_headings.html</p>
-<p id="mapping">prx_vrs_04_13=dxf_layout_-_export.html</p>
-<p id="mapping">dlt_xpr=dxf_layout_-_export.html</p>
 <p id="mapping">nst=nesting.html</p>
 <p id="mapping">nst_dvn=nesting_-_advanced.html</p>
 <p id="mapping">prx_vrs_04_13=nesting_-_advanced.html</p>
 <p id="mapping">prx_vrs_04_13=standard_piece.html</p>
 <p id="mapping">std=standard_piece.html</p>
-<p id="mapping">prx_vrs_04_14=piece_perimeter_offset.html</p>
+<p id="mapping">prx_vrs_04_13=piece_perimeter_offset.html</p>
 <p id="mapping">ppo=piece_perimeter_offset.html</p>
 <p id="mapping">stt=statistics.html</p>
 <p id="mapping">prx_vrs_04_13=statistics_-_slab_rework.html</p>
@@ -483,21 +472,5 @@
     </div>;
 
 
-
-<div id="keyboard-container">
-    <div id="keyboard" class="simple-keyboard"></div>
-</div>
-
-<script src="SimpleKeyboard/index.js"></script>
-<script src="SimpleKeyboard/qwerty-keyboard.js"></script>
-
-<script id="virtual-keyboard-searchbar-fix">
-document.addEventListener("input", function (e) {
-    const t = e.target;
-    if (t && t.id === "searchbar" && e.isTrusted !== true) {
-        t.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true }));
-    }
-});
-</script>
 </body>
 </html>
