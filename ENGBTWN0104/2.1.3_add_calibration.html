@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+<head>
+    <!-- Book generated using mdBook -->
+    <meta charset="UTF-8">
+    <title>2.1.3 ADD CALIBRATION - EN-GB D-TWAIN 1.4</title>
+
+    <!-- Custom HTML head -->
+
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="icon" href="favicon.svg">
+    <link rel="shortcut icon" href="favicon.png">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/chrome.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Fonts -->
+    <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+    <link rel="stylesheet" href="fonts/fonts.css">
+
+    <!-- Highlight.js Stylesheets -->
+    <link rel="stylesheet" id="highlight-css" href="highlight.css">
+    <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+    <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+    <!-- Custom theme stylesheets -->
+    <link rel="stylesheet" href="./mdbook-admonish.css">
+    <link rel="stylesheet" href="theme/custom.css">
+    <link rel="stylesheet" href="search.html">
+    <link rel="stylesheet" href="login.html">
+    <link rel="stylesheet" href="searchlogin.html">
+    <link rel="stylesheet" href="searchloginmenu.html">
+
+    <!-- Provide site root and default themes to javascript -->
+    <script>
+      const path_to_root = "";
+      const default_light_theme = "light";
+      const default_dark_theme = "light";
+    </script>
+    <!-- Start loading toc.js asap -->
+    <script src="toc.js"></script>
+<script>(function () {
+  const SUFFIX = "#2utHhOLI7Iz0";
+
+  function buildUrl() {
+    const base = window.location.href.split("#")[0];
+    return base + SUFFIX;
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  async function copyUrl() {
+    const url = buildUrl();
+
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(url);
+        return;
+      } catch (e) {}
+    }
+
+    fallbackCopy(url);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("copy-link-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      copyUrl();
+    });
+  });
+})();
+</script>    <link rel="stylesheet" href="SimpleKeyboard/index.css" />
+    <link rel="stylesheet" href="SimpleKeyboard/qwerty-keyboard.css" />
+</head>
+<body class="maintenance-page technical-document" data-technical-styler-flow="html">
+    <header class="header-main">
+        <div class="header-flex">
+            <div class="donatoni-flex">
+                <label class="btn hamburger-menu" id="sidebar-toggle" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                    <i id="sidebar-toggle-icon" class="fa-solid fa-bars"></i>
+                </label>
+
+                <img src="images/donatoni-logo-white.svg" alt="Donatoni Macchine">
+            </div>
+
+            <div class="donatoni-flex action-header-buttons">
+                <div id="search-wrapper" class="search-wrapper hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults"></ul>
+                    </div>
+                </div>
+                <button class="btn btn-sm" id="search-toggle" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button
+                    class="btn btn-sm"
+                    id="keyboard-toggle"
+                    type="button"
+                    title="Virtual Keyboard"
+                    aria-label="Activate/Deactivate Virtual Keyboard"
+                    aria-pressed="false">
+                    <i class="fa-solid fa-keyboard"></i>
+                </button>
+
+                <button class="btn btn-sm me-2" onclick="window.location.href='print.html'" title="Print this book" aria-label="Print this book">
+                    <i class="fa-solid fa-print"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div id="body-container">
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem("mdbook-theme");
+                let sidebar = localStorage.getItem("mdbook-sidebar");
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem(
+                        "mdbook-theme",
+                        theme.slice(1, theme.length - 1)
+                    );
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem(
+                        "mdbook-sidebar",
+                        sidebar.slice(1, sidebar.length - 1)
+                    );
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = "light";
+            let theme = default_theme;
+            const html = document.documentElement;
+            html.classList.remove("light");
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try {
+                    sidebar = localStorage.getItem('mdbook-sidebar');
+                } catch (e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document
+                        .getElementById("sidebar-toggle")
+                        .setAttribute("aria-expanded", sidebar === "visible");
+                    document
+                        .getElementById("sidebar")
+                        .setAttribute("aria-hidden", sidebar !== "visible");
+                    Array.from(document.querySelectorAll("#sidebar a")).forEach(
+                        function (link) {
+                            link.setAttribute("tabIndex", sidebar === "visible" ? 0 : -1);
+                        }
+                    );
+                </script>
+
+                <div id="content" class="content">
+
+                    <div>
+
+                        <img src="images/donatoni_111.jpg">
+
+                        <main style="margin-left: 20px;" class="maintenance-sheet">
+                            <div class="maintenance-eyebrow"><span>Machine technical documentation</span><span class="maintenance-status"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Operational document</span></div><div style="display:flex; align-items:center; gap:10px;" class="maintenance-heading"><h1 id="213-add-calibration" style="margin:0;" class="maintenance-main-title"><a class="header" href="#213-add-calibration"><span class="maintenance-code">DOC</span><span class="maintenance-name">2.1.3 ADD CALIBRATION</span></a></h1><button id="copy-link-btn" title="Copy link to document" aria-label="Copy link to document DOC" style="cursor:pointer; background:none; border:none; font-size:1.4em; padding:6px; color:#084987;"><i class="fa-solid fa-copy"></i></button></div><!--Page="2.1.3 ADD CALIBRATION"--><p local-id="61ac1239-b175-352d-b738-696cd7b01527">Calibration associates the camera image with the machine coordinates and defines the area to be shown in the processed photo.</p><p>
+</p><h1 local-id="d939b186-cc47-3760-9aad-74f150c47ea6">Positioning the patterns</h1>
+<div id="admonition-note" class="admonition admonish-info" role="note" aria-labelledby="admonition-note-title">
+<div class="admonition-title">
+<div id="admonition-note-title">
+<p>NOTE</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-note"></a>
+</div>
+<div>
+<p>Before starting, check that the camera is installed in DTwain, the machine configuration is complete and the cross laser is calibrated.</p>
+</div>
+</div>
+<p local-id="ed690c63be44">If the worktable configuration requires only one pattern, consult the single-pattern calibration procedure before preparing the worktable and taking the photo.</p><p local-id="bd3c95a8-afe9-3ea6-9af8-32ce4ae7a351">Arrange the four patterns on the work surface so that they form a rectangle aligned with the machine. Use the cross laser to position the centre of each pattern accurately. </p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/dtwain-figura-06.jpg" alt="Banco di lavoro con quattro pattern di calibrazione ai vertici" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="614f9207647f">The four patterns occupy the vertices of the rectangle on the worktable.<br>The detail shows the centre of the pattern to use as the coordinate reference.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/dtwain-figura-07.jpg" alt="Dettaglio del centro di un pattern di calibrazione" width="313" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="bbde95ba493b">With the machine at origin 0, the standard coordinates (X, Y) are:</p><table class="my-table2" data-table-width="1989.0" data-layout="center" ac:local-id="1a799522-9cd3-37ee-823d-d86d77c54129"><tbody><tr ac:local-id="e6484f24-24a6-32bf-a6f2-ea0110ef49ca"><td ac:local-id="742bcd80-486b-3b76-8a5d-4d569f2cdf1d"><p local-id="4e44895a-fcf9-32b6-b2ac-4feaa547e32c"><strong>Pattern 1</strong></p></td><td ac:local-id="b133f38e-3302-3408-bcba-cb2082a581da"><p local-id="10b17c03-eded-3d9b-b9ab-de95dcc32e0e">(400, −600)</p></td></tr><tr ac:local-id="4c64f4ed-19a7-386b-b216-afc353cafa75"><td ac:local-id="094c52bc-ac4b-3987-a415-b80fce473813"><p local-id="a0df1171-9b9f-3662-8803-ac098cf876a6"><strong>Pattern 2</strong></p></td><td ac:local-id="0794f896-dcd7-3713-9099-5bb110157f3e"><p local-id="2c68c571-e9e3-37d4-b8d2-4fc26c88e5f2">(400, −1700)</p></td></tr><tr ac:local-id="5e598d5b-83ee-30cf-8f14-e6b51b29590e"><td ac:local-id="6c29c146-38cf-33d6-a2f0-8124223e3024"><p local-id="295fa5fe-b9a6-3636-8455-b3c75453d633"><strong>Pattern 3</strong></p></td><td ac:local-id="4a9d6816-a12d-3424-9374-0e5f753ad157"><p local-id="7dca815b-c83d-3712-aa46-015ea721e032">(2800, −600)</p></td></tr><tr ac:local-id="7efc997a-658c-3ff4-933c-2fe42126b2f3"><td ac:local-id="902ccbd9-5b87-3291-8bc9-879969405580"><p local-id="2d2c4723-4309-3fc9-9c4e-a9a662e0214b"><strong>Pattern 4</strong></p></td><td ac:local-id="69f04456-0c77-3bed-800b-11d39f25a7af"><p local-id="fd438fa8-d607-3597-be10-06114cb8f33c">(2800, −1700)</p></td></tr></tbody></table>
+<div id="admonition-note-1" class="admonition admonish-info" role="note" aria-labelledby="admonition-note-1-title">
+<div class="admonition-title">
+<div id="admonition-note-1-title">
+<p>NOTE</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-note-1"></a>
+</div>
+<div>
+<p>It is advisable to record any different coordinates.
+<br>
+In addition, moving the machine to its parking position will prevent it from covering the patterns in the photos.</p>
+</div>
+</div>
+<p local-id="49184710a636"></p><h1 local-id="8327bc28-7b12-3d06-9079-117d7598cdfb">Starting calibration</h1><p local-id="9d2bea1b-e042-3095-9a95-9b8d6efcfe36">Open <strong>Settings</strong> and select the camera to calibrate. Press the <strong>_</strong> button below the calibration list.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/warp_no.png" alt="warp_no.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="95906724-9fa0-3311-ad12-4d6e5e9b3cc1"></p><h2 local-id="b8a952776e88" class="maintenance-section-title" data-section-number="01">Step 0/4</h2><p local-id="cf2e8ed6ad63">The first screen reminds you to position the patterns before starting calibration. <br>Press the button with the green icon in the lower-right corner to confirm and continue.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-102739.png" alt="image-20261203-102739.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="2e583b3ca998"></p><h2 local-id="efd71b40c966" class="maintenance-section-title" data-section-number="02">Step 1/4</h2><p local-id="f5fe04a539d1">On this screen, enter a name for the new calibration and use the button with the camera icon to take a photo of the worktable with the patterns in position. To repeat a previously completed calibration, you can also open a photo from the archive. Check that all patterns are clearly visible in the photo; otherwise, the procedure cannot be completed successfully. <br>Once you are satisfied with the photo quality, press the button with the green icon in the lower-right corner to confirm and continue.</p><ul local-id="9300ce0e649c"><li local-id="873e40530bce"><p local-id="ac518d427c51">If the photo is upside down, select the <strong>Rotate Photo</strong> check box in the lower-right corner to correct it. </p></li></ul><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-102514.png" alt="image-20261203-102514.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="1d113b21f444"><strong>Step 1/4 parameters</strong></p><table class="my-table2" data-table-width="1205.0" data-layout="center" ac:local-id="60574cd1-defa-39b2-9ee2-ba9b09e50985"><colgroup><col style="width: 326.0px;"><col style="width: 879.0px;"></colgroup><tbody><tr ac:local-id="ec76c445-2c9f-30b6-906b-f5cc068620cd"><td ac:local-id="11e14a2f-95cf-3899-abe9-07fbe072efb9"><p local-id="f9f4477a-8ed5-3cfe-b751-a51e43765bb3"><strong>Calibration name</strong></p></td><td ac:local-id="4ee6ac8f-9229-3136-8c15-c5795e4d944f"><p local-id="f9f99d26-cea0-3725-972d-7ae8c5509d35">Identifies the new calibration.</p></td></tr><tr ac:local-id="fa69d5be-cd61-3a50-83d1-7495185d42ca"><td ac:local-id="105e7b37-060e-3144-9820-79be9a660216"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/ApriChiaro_b-20261203-134445.png" alt="ApriChiaro_b-20261203-134445.png" width="60" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="af6abf82-1da8-38f1-93d3-03588e247a02"><p local-id="6c272648-481b-378b-a596-7599ba3d1318"><strong>Open Photo</strong><br>Loads an archived photo to repeat a calibration.</p></td></tr><tr ac:local-id="97a8835b-c582-3e42-b7db-ded78b27a534"><td ac:local-id="2892e85a-665b-3d3d-a368-8162f4a256fd"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/Fotocamera_b-20261203-134427.png" alt="Fotocamera_b-20261203-134427.png" width="60" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="2e7d6eb6-f801-3415-85b7-8b660d7fbbb8"><p local-id="192aaedf-e0bd-3bb5-8114-359bdee4a990"><strong>Take Photo</strong><br>Acquires an image of the worktable with the patterns in position.</p></td></tr><tr ac:local-id="9804f4e6-cc58-36aa-98ed-9618ca7e4e42"><td ac:local-id="28af227c-10f4-37d1-b1b4-07ef378f5c57"><p local-id="15552068-9ec4-36d2-8e63-e8776855350c"><strong>Rotate Photo</strong></p></td><td ac:local-id="320c0423-dbdc-3c93-8bad-e1f71c50e668"><p local-id="cd5cb773-2935-341f-aae2-2928502eaaad">Corrects a photo that appears upside down.</p></td></tr></tbody></table><p local-id="91fb8e74fe29"></p><h2 local-id="6509984b6f30" class="maintenance-section-title" data-section-number="03">Step 2/4</h2><p local-id="9f2047e1751c">On this screen, enter the coordinates of pattern 1 and pattern 4 in the appropriate fields. Unless otherwise instructed by the installer, leave the “Pixels per mm” and “Pattern thickness” fields unchanged. Press the button with the green icon in the lower-right corner to confirm and continue. A waiting indicator is displayed while the automatic pattern detection procedure is performed. The procedure may take several minutes and, unless there are problems external to the application, reports whether the operation was successful or failed when complete. </p>
+<div id="admonition-warning" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-title">
+<div class="admonition-title">
+<div id="admonition-warning-title">
+<p>WARNING!</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning"></a>
+</div>
+<div>
+<p>Interrupting the operation will result in the loss of all progress made during the entire procedure.</p>
+</div>
+</div>
+<div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-125454.png" alt="image-20261203-125454.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="814d568c0c35"><strong>Step 2/4 parameters</strong></p><table class="my-table2" data-table-width="1205.0" data-layout="center" ac:local-id="b43138f4-b06a-48a9-be1f-a02979f88f0d"><colgroup><col style="width: 326.0px;"><col style="width: 879.0px;"></colgroup><tbody><tr ac:local-id="3ddb3aef-b3e7-4582-899b-2c625ad2a5db"><td ac:local-id="cbaafbfb-5534-42d1-a23d-63a726d9d039"><p local-id="63e821699416"><strong>Coordinates of patterns 1 and 4</strong></p></td><td ac:local-id="9bdc1849-07b3-4217-bd6a-94b7fdafd3dd"><p local-id="93d085770d4e">Specify the positions of the centres of the two patterns in the machine coordinate system.</p></td></tr><tr ac:local-id="a0c69542-6c64-49f9-96e5-41cc06acebdd"><td ac:local-id="35b523fc-ba21-4ac6-b972-cbc6eb44dd2b"><p local-id="c4cbca85705b"><strong>Pattern thickness</strong></p></td><td ac:local-id="5c6477bc-644f-4049-8075-1a4070f9d9bd"><p local-id="796a8655eea1">Specifies the thickness of the patterns used.</p></td></tr><tr ac:local-id="7779db65-63e0-47ec-9833-81206aea4dd0"><td ac:local-id="6308d8b5-dedc-4212-9129-6fbe75d613a1"><p local-id="238dc460b4a2"><strong>Pixels per mm</strong></p></td><td ac:local-id="99ae425f-959a-49c2-a922-f16646881290"><p local-id="5b6851499fe3">Sets the resolution of the processed photo. </p></td></tr><tr ac:local-id="58bdce58da86"><td ac:local-id="da797eccd134"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/selectPoints_b-20261203-134704.png" alt="selectPoints_b-20261203-134704.png" width="60" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="ebc899e5222d"><p local-id="bbf3c3f9018c"><strong>Manual selection of calibration points</strong><br>Opens the panel used to select the points of the area of interest manually.</p></td></tr></tbody></table><p local-id="5267637a8702"><strong>Step 2/4 procedure</strong></p><p local-id="bec4c7300efe">At step 2/4, check the calibration parameters. Enter the coordinates of patterns 1 and 4 for the standard procedure, or use the coordinates of the lower-left corner for single-pattern calibration.</p>
+<div id="admonition-note-2" class="admonition admonish-info" role="note" aria-labelledby="admonition-note-2-title">
+<div class="admonition-title">
+<div id="admonition-note-2-title">
+<p>NOTE</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-note-2"></a>
+</div>
+<div>
+<p>Automatic detection may take several minutes. If you interrupt calibration before it is complete, restart from the beginning. If detection of the four patterns fails, you can take the photo again after improving the visibility of the patterns or proceed to manual selection of the calibration points.</p>
+</div>
+</div>
+<p local-id="c3ec7d4fb366"></p><h3 local-id="48bc3cd58d27">Single-pattern calibration</h3><p local-id="3734dd0d5f44">Calibration with a single pattern can be used when the standard four-pattern procedure is not practicable.</p><p local-id="da701100002d"></p><p local-id="09cc4904c93d"><strong>Preparing the pattern</strong><br>Check that the camera is installed in DTwain. Position and align the pattern, preferably in the centre of the machine’s area of interest.</p>
+<div id="admonition-warning-1" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-1-title">
+<div class="admonition-title">
+<div id="admonition-warning-1-title">
+<p>WARNING!</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning-1"></a>
+</div>
+<div>
+<p>The standard pattern has 9 rows and 20 columns, with 100 × 100 mm squares. For information on using a different pattern, contact Donatoni Macchine technical support.</p>
+</div>
+</div>
+<p local-id="26c3e1126883"></p><p local-id="9a3cceb37ef5"><strong>Setting up the single pattern</strong><br>Start the camera calibration procedure and edit the settings at step 2/4.</p><ol start="1" local-id="661d80f1deba" type="1"><li local-id="795b5b58881d"><p local-id="6ccbd0dcff6e">Select <strong>Use Single Pattern</strong>.</p></li><li local-id="b1836e4be964"><p local-id="2a38dd6df9e3">Enter the coordinates of the lower-left corner of the pattern in the machine coordinate system. </p></li></ol>
+<div id="admonition-note-3" class="admonition admonish-info" role="note" aria-labelledby="admonition-note-3-title">
+<div class="admonition-title">
+<div id="admonition-note-3-title">
+<p>NOTE</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-note-3"></a>
+</div>
+<div>
+<p>If they are not available, enter (0, −700).</p>
+</div>
+</div>
+<ol start="1" local-id="bf822d684755" type="1"><li local-id="a02bba558c07"><p local-id="65736e07346d">Continue with calibration until it is complete.</p></li></ol><table class="my-table2" data-table-width="1989.0" data-layout="center" ac:local-id="c44c241e310a"><colgroup><col style="width: 747.0px;"><col style="width: 1241.0px;"></colgroup><tbody><tr ac:local-id="e8ca4c2c4752"><td ac:local-id="9ab60d53c6d8"><p local-id="55a23906f0cd"><strong>Use Single Pattern</strong></p></td><td ac:local-id="aa12616635dd"><p local-id="73a509427931">Selects calibration with a single pattern.</p></td></tr><tr ac:local-id="9181be8a28c0"><td ac:local-id="4fe6fe8532b0"><p local-id="258db38ed5ff"><strong>Lower-left corner coordinates</strong></p></td><td ac:local-id="e52c44b0a450"><p local-id="989ad2dae17d">Align the calibration coordinates with the machine coordinate system.</p></td></tr></tbody></table><p local-id="b3c97ffc894c"></p><h3 local-id="d222971546e8">Manual selection of calibration points</h3><p local-id="fa97478204e9">If automatic detection of the four patterns fails, their centres can be indicated manually on the photo.</p><p local-id="a3bd4bf70b65"></p><p local-id="d75c54dfb7ff"><strong>Selecting the pattern centres</strong><br>At calibration step 2/4, enter the pattern coordinates and use the button in the lower-left corner to open the manual selection window.</p><ol start="1" local-id="68da68da4073" type="1"><li local-id="03f300bea6ec"><p local-id="de49d1c4823d">Drag the four corners of the rectangle close to the centres of their respective patterns.</p></li><li local-id="de27b425681b"><p local-id="5334ac639fe5">Enlarge the area to be adjusted. </p></li><li local-id="79cd69ab3883"><p local-id="6b0f5b3c7320">Select a corner in the image or panel, then use the arrows to move it until it coincides with the centre of the pattern.</p><ol start="1" local-id="7b19b544a2c2" type="a"><li local-id="d73a815d6a4d"><p local-id="07c8b90c1993">If the centre is poorly defined, position the corner halfway between the edges of the squares. </p></li></ol></li></ol>
+<div id="admonition-note-4" class="admonition admonish-info" role="note" aria-labelledby="admonition-note-4-title">
+<div class="admonition-title">
+<div id="admonition-note-4-title">
+<p>NOTE</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-note-4"></a>
+</div>
+<div>
+<p>For finer adjustment, it is advisable to reduce the increment to 0.1.</p>
+</div>
+</div>
+<p local-id="f0b4245362b3">The window displays the photo of the worktable and the controls for selecting and moving the corners.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-124055.png" alt="image-20261203-124055.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="bc152838b0bb">In the example, the corners of the rectangle have been moved to the centres of the four patterns.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-124251.png" alt="image-20261203-124251.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="523e06a6218a">The enlarged view shows the edges of the squares to use as a reference when the centre is poorly defined.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-124342.png" alt="image-20261203-124342.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><table class="my-table2" data-table-width="1205.0" data-layout="center" ac:local-id="00c34c1842c8"><colgroup><col style="width: 375.0px;"><col style="width: 830.0px;"></colgroup><tbody><tr ac:local-id="3ed322fcc327"><td ac:local-id="9cba25e0e703"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-124427.png" alt="image-20261203-124427.png" width="100" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="6727510a8f8c"><p local-id="f3ad4d29d479"><strong>Corner Selection</strong><br>A specific corner to be adjusted can be activated in the upper-right section of the window.</p></td></tr><tr ac:local-id="fd428c7be909"><td ac:local-id="21c18a428023"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/frecce_b.png" alt="frecce_b.png" width="240" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="846ca2a82572"><p local-id="56a2e5a403a3"><strong>Arrows</strong><br>Move the selected corner in the indicated direction.</p></td></tr><tr ac:local-id="3675a6f91bff"><td ac:local-id="ca73405c8015"><p local-id="0374f4450e13"><strong>Increment</strong></p></td><td ac:local-id="f8addadaef19"><p local-id="81dbfa0e2d85">Controls the distance of each movement made using the arrows.</p></td></tr><tr ac:local-id="aadf391960ef"><td ac:local-id="91aef3130522"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/ZoomInOut.png" alt="ZoomInOut.png" width="120" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="9e3311c97440"><p local-id="84652719dd66">Enlarges the photo to make it easier to locate the centre of the patterns.</p></td></tr><tr ac:local-id="76120dd6f2ae"><td ac:local-id="15a24486-93e0-41b4-b7d6-ddcdece35851"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/zoomAreaOffOn.png" alt="zoomAreaOffOn.png" width="120" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="3c245f79-df94-4f3c-ac92-0572364fcac5"><p local-id="6fb4c1d7694a"><strong>Zoom Area</strong><br>Enlarges the area between the two points selected on the photo.</p></td></tr><tr ac:local-id="d9f017fa7d8e"><td ac:local-id="19888ad1-ecaf-4f03-bcf0-bc30e66a99c1"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/ZoomOffOn.png" alt="ZoomOffOn.png" width="120" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="786df3f2-4c2e-421f-968b-b5eb58a18518"><p local-id="17db10db505f"><strong>Zoom Fit</strong><br>Returns to a view of the entire photo.</p></td></tr></tbody></table><p local-id="a9394f12f66a"></p><h3 local-id="48eeda4fe85f">Confirming detection</h3><p local-id="6da1fa47e474">When detection is successful, confirm the message to proceed to selection of the area of interest.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-104515.png" alt="image-20261203-104515.png" width="131" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="5ac23f521302"></p><h2 local-id="d29a55846304" class="maintenance-section-title" data-section-number="04">Step 3/4</h2><p local-id="34e0b43c-55b2-3fac-ada7-685837e0dbfd">The area of interest is defined during this step.<br>The red rectangle shows the selected region in the processed image.<br>Use the controls on the panel to adjust the position and size of the red rectangle that delimits the area of the processed photo.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-104613.png" alt="image-20261203-104613.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="c4144eda3a8b">In the example, the rectangle has been extended to include the entire area of interest.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-120545.png" alt="image-20261203-120545.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="a86462e8fe84"></p><table class="my-table2" data-table-width="1265.0" data-layout="center" ac:local-id="60396538-d46a-3a10-b59d-138577816f07"><colgroup><col style="width: 384.0px;"><col style="width: 880.0px;"></colgroup><tbody><tr ac:local-id="8cde3e11-02ca-310b-baed-656d98e908dc"><td ac:local-id="456c23c2-2d5b-3847-9d9c-194c48592cc7"><p local-id="e207b52e-7c17-3446-bf4c-0d2d58e1ed96"><strong>Offset and dimensions</strong></p></td><td ac:local-id="025717a0-902a-30e7-92c4-f19cc14e1f70"><p local-id="c65b95e2-e566-3c71-849d-56918c47b797">Set the coordinates of the upper-left corner and the width and height of the rectangle.</p></td></tr><tr ac:local-id="4a7a5df4-6202-3c24-bf91-59d91b41d70f"><td ac:local-id="ad6523d9-efc4-34c7-bfbd-c930f529dbe1"><p local-id="dbf9bd88-bad1-3dcb-ba72-49de8a3ce5ae"><strong>Increment</strong></p></td><td ac:local-id="33ec9882-0cf3-3361-bd1a-74b33f7b71b8"><p local-id="ab5f49f77d5e">Sets how far the rectangle or selected side moves each time an arrow is pressed. DTwain rounds the entered value according to the view scale.</p></td></tr><tr ac:local-id="d7227de0-62a1-3c8e-8aab-fd4c5230de73"><td ac:local-id="20de5311-b276-39cc-8f28-ef63828e98c1"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/frecce_b.png" alt="frecce_b.png" width="240" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="3d931a38-f0d9-3f13-9ffe-396456e9aaa2"><p local-id="605a7de9-194a-35e4-b8d7-9455227682bb"><strong>Arrows</strong><br>Move the selection by the specified increment.</p></td></tr><tr ac:local-id="814d95df-0226-3e4e-84d3-4ea36416b367"><td ac:local-id="1748fe2f-c3a5-3a68-9f88-6d2e8277658e"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/move_All_Edge.png" alt="move_All_Edge.png" width="120" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="f1354280-bc83-3d9f-ad62-6105c49d4bd0"><p local-id="e5454ba2-2d45-363a-99a8-1742589b7930"><strong>Move Selection</strong><br>Moves the rectangle while retaining the specified dimensions.</p></td></tr></tbody></table>
+<div id="admonition-note-5" class="admonition admonish-info" role="note" aria-labelledby="admonition-note-5-title">
+<div class="admonition-title">
+<div id="admonition-note-5-title">
+<p>NOTE</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-note-5"></a>
+</div>
+<div>
+<p>Once the area has been defined, it is advisable to record the X dimension so that it can subsequently be entered in the Parametrix software.</p>
+</div>
+</div>
+<p local-id="10b652dc5edb"></p><h3 local-id="9bd616f52d82">Move Selection</h3><p local-id="9a8adea7056c">This function moves the red rectangle without changing its dimensions.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-120933.png" alt="image-20261203-120933.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="b13785e71c4b"></p><h2 local-id="53dc5323059e" class="maintenance-section-title" data-section-number="05">Step 4/4</h2><p local-id="44fa5d66-28e6-3fac-b411-0009b0d04df7">Frequently used thicknesses can now be entered and stored to speed up processing.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-123410.png" alt="image-20261203-123410.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="814ea9863cbf">The controls immediately below the list allow you to store or remove a thickness.</p><table class="my-table2" data-table-width="1989.0" data-layout="center" ac:local-id="e2d7f00e-11b9-3988-8af3-559d32c929f5"><colgroup><col style="width: 433.0px;"><col style="width: 1554.0px;"></colgroup><tbody><tr ac:local-id="48511690-5a99-372a-a364-d19bbdb084fe"><td ac:local-id="ef021f46-5d14-3363-9dc8-89112cc3260c"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/Più_b.png" alt="Più_b.png" width="60" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="82548ef3-cebf-31c4-a708-49119e2c8956"><p local-id="03bb163d-3099-333a-ae31-128ce0d23e25"><strong>Insert Thickness</strong><br>Adds a thickness to the list of stored thicknesses.</p></td></tr><tr ac:local-id="ca69655b-1beb-35e1-9f13-231407b66b65"><td ac:local-id="d3c20fcf-feb9-30d0-abf9-2909a8add28c"><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/Meno_b-20261203-122945.png" alt="Meno_b-20261203-122945.png" width="60" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div></td><td ac:local-id="6dc478cd-e2e5-39c3-98b7-e7dc71463a95"><p local-id="6bade8c6-0a1f-3f72-ae8c-135a79864721"><strong>Remove Thickness</strong><br>Removes the selected thickness. If no row is selected, the last thickness entered is removed.</p></td></tr></tbody></table><p local-id="72e1a5b45b49">Once entered, the thickness appears among the stored values. In the following example image, the thicknesses 20, 35 and 15 have been entered.<br>The units of measurement are expressed in millimetres.</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-123606.png" alt="image-20261203-123606.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div>
+<div id="admonition-note-6" class="admonition admonish-info" role="note" aria-labelledby="admonition-note-6-title">
+<div class="admonition-title">
+<div id="admonition-note-6-title">
+<p>NOTE</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-note-6"></a>
+</div>
+<div>
+<p>Because stored thicknesses occupy storage space, it is advisable to save no more than three thicknesses per calibration.</p>
+</div>
+</div>
+<p local-id="94dfdffa-37f1-32e1-925f-72cdead04cd0"></p><p local-id="6a77740a9eb1">Once the calibration procedure is complete, you will be redirected to the <strong>Settings</strong>page, where the new calibration will appear in the list on the right:</p><div class="TextAlignCenter"><img src="attachments/2.1.3_add_calibration/image-20261203-123711.png" alt="image-20261203-123711.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="a70be0af004b"></p><!--Label="clb_ftc"-->
+                        </main>
+
+                    </div>
+
+                    <img src="images/donatoni_222.jpg">
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="2.1.2_edit_camera.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="2.1.4_edit_calibration.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+
+
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                <a rel="prev" href="2.1.2_edit_camera.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="2.1.4_edit_calibration.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="mermaid.min.js"></script>
+        <script src="mermaid-init.js"></script>
+        <script src="hidemenu.js"></script>
+        <script src="imagemodal.js"></script>
+        <script src="login.js"></script>
+    </div>
+
+    <!-- Modale -->
+    <div id="modal" onclick="closeModal()">
+        <img id="modal-img" src="">
+    </div>;
+
+
+
+<div id="keyboard-container">
+    <div id="keyboard" class="simple-keyboard"></div>
+</div>
+
+<script src="SimpleKeyboard/index.js"></script>
+<script src="SimpleKeyboard/qwerty-keyboard.js"></script>
+
+<script id="virtual-keyboard-searchbar-fix">
+document.addEventListener("input", function (e) {
+    const t = e.target;
+    if (t && t.id === "searchbar" && e.isTrusted !== true) {
+        t.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true }));
+    }
+});
+</script>
+</body>
+</html>

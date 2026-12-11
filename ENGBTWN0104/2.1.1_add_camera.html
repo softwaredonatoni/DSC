@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+<head>
+    <!-- Book generated using mdBook -->
+    <meta charset="UTF-8">
+    <title>2.1.1 ADD CAMERA - EN-GB D-TWAIN 1.4</title>
+
+    <!-- Custom HTML head -->
+
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="icon" href="favicon.svg">
+    <link rel="shortcut icon" href="favicon.png">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/chrome.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Fonts -->
+    <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+    <link rel="stylesheet" href="fonts/fonts.css">
+
+    <!-- Highlight.js Stylesheets -->
+    <link rel="stylesheet" id="highlight-css" href="highlight.css">
+    <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+    <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+    <!-- Custom theme stylesheets -->
+    <link rel="stylesheet" href="./mdbook-admonish.css">
+    <link rel="stylesheet" href="theme/custom.css">
+    <link rel="stylesheet" href="search.html">
+    <link rel="stylesheet" href="login.html">
+    <link rel="stylesheet" href="searchlogin.html">
+    <link rel="stylesheet" href="searchloginmenu.html">
+
+    <!-- Provide site root and default themes to javascript -->
+    <script>
+      const path_to_root = "";
+      const default_light_theme = "light";
+      const default_dark_theme = "light";
+    </script>
+    <!-- Start loading toc.js asap -->
+    <script src="toc.js"></script>
+<script>(function () {
+  const SUFFIX = "#2utHhOLI7Iz0";
+
+  function buildUrl() {
+    const base = window.location.href.split("#")[0];
+    return base + SUFFIX;
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  async function copyUrl() {
+    const url = buildUrl();
+
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(url);
+        return;
+      } catch (e) {}
+    }
+
+    fallbackCopy(url);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("copy-link-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      copyUrl();
+    });
+  });
+})();
+</script>    <link rel="stylesheet" href="SimpleKeyboard/index.css" />
+    <link rel="stylesheet" href="SimpleKeyboard/qwerty-keyboard.css" />
+</head>
+<body class="maintenance-page technical-document" data-technical-styler-flow="html">
+    <header class="header-main">
+        <div class="header-flex">
+            <div class="donatoni-flex">
+                <label class="btn hamburger-menu" id="sidebar-toggle" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                    <i id="sidebar-toggle-icon" class="fa-solid fa-bars"></i>
+                </label>
+
+                <img src="images/donatoni-logo-white.svg" alt="Donatoni Macchine">
+            </div>
+
+            <div class="donatoni-flex action-header-buttons">
+                <div id="search-wrapper" class="search-wrapper hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults"></ul>
+                    </div>
+                </div>
+                <button class="btn btn-sm" id="search-toggle" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button
+                    class="btn btn-sm"
+                    id="keyboard-toggle"
+                    type="button"
+                    title="Virtual Keyboard"
+                    aria-label="Activate/Deactivate Virtual Keyboard"
+                    aria-pressed="false">
+                    <i class="fa-solid fa-keyboard"></i>
+                </button>
+
+                <button class="btn btn-sm me-2" onclick="window.location.href='print.html'" title="Print this book" aria-label="Print this book">
+                    <i class="fa-solid fa-print"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div id="body-container">
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem("mdbook-theme");
+                let sidebar = localStorage.getItem("mdbook-sidebar");
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem(
+                        "mdbook-theme",
+                        theme.slice(1, theme.length - 1)
+                    );
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem(
+                        "mdbook-sidebar",
+                        sidebar.slice(1, sidebar.length - 1)
+                    );
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = "light";
+            let theme = default_theme;
+            const html = document.documentElement;
+            html.classList.remove("light");
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try {
+                    sidebar = localStorage.getItem('mdbook-sidebar');
+                } catch (e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document
+                        .getElementById("sidebar-toggle")
+                        .setAttribute("aria-expanded", sidebar === "visible");
+                    document
+                        .getElementById("sidebar")
+                        .setAttribute("aria-hidden", sidebar !== "visible");
+                    Array.from(document.querySelectorAll("#sidebar a")).forEach(
+                        function (link) {
+                            link.setAttribute("tabIndex", sidebar === "visible" ? 0 : -1);
+                        }
+                    );
+                </script>
+
+                <div id="content" class="content">
+
+                    <div>
+
+                        <img src="images/donatoni_111.jpg">
+
+                        <main style="margin-left: 20px;" class="maintenance-sheet">
+                            <div class="maintenance-eyebrow"><span>Machine technical documentation</span><span class="maintenance-status"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Operational document</span></div><div style="display:flex; align-items:center; gap:10px;" class="maintenance-heading"><h1 id="211-add-camera" style="margin:0;" class="maintenance-main-title"><a class="header" href="#211-add-camera"><span class="maintenance-code">DOC</span><span class="maintenance-name">2.1.1 ADD CAMERA</span></a></h1><button id="copy-link-btn" title="Copy link to document" aria-label="Copy link to document DOC" style="cursor:pointer; background:none; border:none; font-size:1.4em; padding:6px; color:#084987;"><i class="fa-solid fa-copy"></i></button></div><!--Page="2.1.1 ADD CAMERA"--><p local-id="c8a28e3e-ffe3-38cb-8efb-bc24b4131062">Registers a camera already installed on the machine in DTwain.</p><p>
+</p><h1 local-id="77cb619a-53fc-3232-bebc-c86a5e272446">Preparing the camera</h1><p local-id="0cc8602e-279d-3cb6-b9c2-db8650e3568b">Before opening DTwain, check that the camera is installed in its final position.</p>
+<div id="admonition-note" class="admonition admonish-info" role="note" aria-labelledby="admonition-note-title">
+<div class="admonition-title">
+<div id="admonition-note-title">
+<p>NOTE</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-note"></a>
+</div>
+<div>
+<p>For Canon cameras, set the aperture to f/8, ISO to 100 and zoom to minimum. With an 18–55 mm lens, set the zoom to 18 mm.</p>
+</div>
+</div>
+<p local-id="8b99a69bdc70"></p><h1 local-id="40279163-30c4-3d11-bccc-6d08a8cae38c">Adding the camera</h1><p local-id="d003d34c-a62d-38d0-94b8-cee32801f65f">Enter the new camera data before saving it in DTwain.</p><ol start="1" local-id="ab302faf-d12e-3b39-8b7e-864f4c3eb834" type="1"><li local-id="a0f990df-e691-3d9a-87a8-03c522f4cd04"><p local-id="13f048c9-1be4-399a-973d-63bc81cb4a65">In <strong>Settings</strong>, press <strong>Add Camera (_)</strong> under <strong>Installed Cameras</strong>. Enter the camera name, save path and default photo name.</p></li><li local-id="46ca960b-bf21-36a5-ad12-d45e211f7df9"><p local-id="8be9ed1a-c3fd-3683-ab54-b2aec4bdaf85">Check that the <strong>Intrinsic Parameters File</strong> corresponds to the installed camera and lens. If the camera is protected by a shutter, select <strong>Shutter</strong> and check the waiting time.</p></li><li local-id="c5de4c50-c6c8-3444-b54e-02bdd51d5b80"><p local-id="a0bff01f-41d0-380d-a643-d25511cee9c4">Confirm the configuration.</p></li></ol><div class="TextAlignCenter"><img src="attachments/2.1.1_add_camera/image-20261203-100742.png" alt="image-20261203-100742.png" width="600" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="2783448c4869"></p><p local-id="659d5dfc6329">The add window displays the serial number of the detected camera and the fields used to configure it.</p><table class="my-table2" data-table-width="1989.0" data-layout="center" ac:local-id="2ed425ee-692d-3230-9535-00419d974e84"><colgroup><col style="width: 500.0px;"><col style="width: 1488.0px;"></colgroup><tbody><tr ac:local-id="af2d91c4-0446-362d-b9e7-cc18bc8e4295"><td ac:local-id="22caa493-261a-3da6-9690-33b42d53e934"><p local-id="03972767-a28d-3e3c-ab8d-4f233ec3eb31"><strong>Camera Name</strong></p></td><td ac:local-id="6c45d5e1-c9ab-36d8-9d31-c317eb3603fb"><p local-id="bcabf781-7e48-319a-97c4-68cb8f3f5aa7">Identifies the camera in the list. Use a name that makes it easy to recognise.</p></td></tr><tr ac:local-id="fb0d1d11-2f99-31f8-b4b4-6610ffb794ac"><td ac:local-id="aa7fd44d-965e-3a5e-885f-af88ac9126f0"><p local-id="f028d831-003a-388a-9f34-70aa0170c7d4"><strong>Save Path</strong></p></td><td ac:local-id="fe5132e2-30ad-31f4-97db-5989c59fea0a"><p local-id="685c71e9-67e1-3bf9-bc14-8d412f8a667e">Specifies where the processed photos are saved.</p></td></tr><tr ac:local-id="f83afdf3-eb28-3c31-86be-985c8a498b26"><td ac:local-id="da32908e-507c-3104-974b-c30ac4128c82"><p local-id="007a0c56-d036-3d4e-a716-1a2762562b06"><strong>Photo Name</strong></p></td><td ac:local-id="76d79054-1023-3320-a079-9e2f8163977f"><p local-id="87baf77d-2cef-3b8d-acf2-36b05d24cb54">Sets the default name for photos.</p></td></tr><tr ac:local-id="39cb7b28-d226-3361-8259-7ae19d1abc29"><td ac:local-id="bfd2dfea-80db-3110-8ee6-50c1fa980e6d"><p local-id="439afec5-0e3f-3ce9-b82d-6c75335d8a75"><strong>Intrinsic Parameters File</strong></p></td><td ac:local-id="41b384eb-4036-30eb-aa7c-c1e9a4f58f8d"><p local-id="2dff5a3f-c691-3d3d-8839-4139707808cd">It must correspond to the installed model and lens. If the file selected during installation does not correspond, press the field and select the correct one. For a Canon 1300D with an 18–55 mm lens, use <code>calib1300D_18_55.ini</code>.</p></td></tr><tr ac:local-id="a891dbeb-fd5a-3feb-aaef-8c97da6ce7ea"><td ac:local-id="ebb455d6-3508-3604-a7e5-247890b0916c"><p local-id="23182a71-0b9a-360b-9a2c-9fdeb532308e"><strong>Shutter</strong></p></td><td ac:local-id="43747d9b-fd61-35f5-b8be-faa9642f7f1a"><p local-id="21439088-03a4-3ad3-b6b9-39a7471504c4">Enables the shutter protection parameters.</p></td></tr><tr ac:local-id="83ab597a-8515-3192-b193-cf8ed6fb6320"><td ac:local-id="1f54a779-af01-387e-abc2-09fd603599ce"><p local-id="ca705bb3-047c-37aa-93e3-76894f0047aa"><strong>Shutter Delay</strong></p></td><td ac:local-id="51e01453-8d99-3e20-8dc5-fbef690ce5b9"><p local-id="f8e7f3b9-1664-3d64-812b-9e00b004d829">Sets the waiting time before the photo is taken. The default value is 2000 ms. If the shutter is still partially visible in the photo, the waiting time can be increased as instructed by the installer.</p></td></tr></tbody></table><p local-id="2c4e7838be31"></p><p local-id="d3eaa23b34c6">If the camera insertion procedure is successful, the list of installed cameras will contain a row with the selected camera name.</p><div class="TextAlignCenter"><img src="attachments/2.1.1_add_camera/warp_no-20261209-093029.png" alt="warp_no-20261209-093029.png" width="800" onclick="showModal(this.src)" class="technical-media" loading="lazy"></div><p local-id="7a2d283b874b"></p><!--Label="nst_ftc"-->
+                        </main>
+
+                    </div>
+
+                    <img src="images/donatoni_222.jpg">
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="2.1_settings.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="2.1.2_edit_camera.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+
+
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                <a rel="prev" href="2.1_settings.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="2.1.2_edit_camera.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="mermaid.min.js"></script>
+        <script src="mermaid-init.js"></script>
+        <script src="hidemenu.js"></script>
+        <script src="imagemodal.js"></script>
+        <script src="login.js"></script>
+    </div>
+
+    <!-- Modale -->
+    <div id="modal" onclick="closeModal()">
+        <img id="modal-img" src="">
+    </div>;
+
+
+
+<div id="keyboard-container">
+    <div id="keyboard" class="simple-keyboard"></div>
+</div>
+
+<script src="SimpleKeyboard/index.js"></script>
+<script src="SimpleKeyboard/qwerty-keyboard.js"></script>
+
+<script id="virtual-keyboard-searchbar-fix">
+document.addEventListener("input", function (e) {
+    const t = e.target;
+    if (t && t.id === "searchbar" && e.isTrusted !== true) {
+        t.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true }));
+    }
+});
+</script>
+</body>
+</html>
